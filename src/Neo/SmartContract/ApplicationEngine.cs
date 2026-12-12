@@ -326,10 +326,12 @@ namespace Neo.SmartContract
                 {
                     var stats = runStats ?? new RunStats();
                     long price = instruction is null ? 0 : OpcodeV1((long)_execFeeFactor, instruction.OpCode, stats);
-                    if (price >= 0)
-                        AddInstructionFee((ulong)price);
-                    else
+                    if (price < 0)
+                    {
                         AddFemtoGas(price, false);
+                        return;
+                    }
+                    AddInstructionFee((ulong)price);
                 };
             }
 
