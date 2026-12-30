@@ -468,8 +468,13 @@ namespace Neo.Json.UnitTests
             Assert.AreSequenceEqual(expected, bytes);
             Assert.AreSequenceEqual(expected, clone.ToByteArray(indented));
 
+            var memory = array.ToReadOnlyMemory(indented);
+            Assert.AreEqual(expected.Length, memory.Length);
+            Assert.AreSequenceEqual(expected, memory.ToArray());
+
             bytes[0] = 0;
             Assert.AreSequenceEqual(expected, array.ToByteArray(indented));
+            Assert.AreSequenceEqual(expected, memory.ToArray());
         }
     }
 }

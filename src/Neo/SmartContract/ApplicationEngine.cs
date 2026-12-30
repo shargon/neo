@@ -784,7 +784,7 @@ namespace Neo.SmartContract
                 ReadOnlyMemory<byte> m => m,
                 string s => s,
                 BigInteger i => i,
-                JObject o => o.ToByteArray(false),
+                JObject o => o.ToReadOnlyMemory(false),
                 IInteroperable interoperable => interoperable.ToStackItem(),
                 ISerializable i => i.ToArray(),
                 StackItem item => item,

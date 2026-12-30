@@ -64,6 +64,7 @@ namespace Neo.Json.UnitTests
             var text = json.ToString(indented);
             var bytes = json.ToByteArray(indented);
             Assert.AreEqual(text, System.Text.Encoding.UTF8.GetString(bytes));
+            Assert.AreSequenceEqual(bytes, json.ToReadOnlyMemory(indented).ToArray());
             Assert.AreEqual(indented, text.Contains('\n'));
             Assert.AreEqual(json["text"].AsString(), JToken.Parse(bytes)["text"].AsString());
             bytes[0] = 0;

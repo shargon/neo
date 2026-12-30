@@ -324,6 +324,24 @@ namespace Neo.Json
             return buffer.WrittenSpan.ToArray();
         }
 
+        /// <summary>
+        /// Encode the current JSON token into owned, read-only memory.
+        /// </summary>
+        /// <param name="indented">Indicates whether indentation is required.</param>
+        /// <returns>The encoded JSON token. The backing array is not pooled.</returns>
+        public ReadOnlyMemory<byte> ToReadOnlyMemory(bool indented)
+        {
+            ArrayBufferWriter<byte> buffer = new();
+            using Utf8JsonWriter writer = new(buffer, new JsonWriterOptions
+            {
+                Indented = indented,
+                SkipValidation = true
+            });
+            Write(writer);
+            writer.Flush();
+            return buffer.WrittenMemory;
+        }
+
         private sealed class PooledByteBufferWriter : IBufferWriter<byte>, IDisposable
         {
             private byte[] _buffer = ArrayPool<byte>.Shared.Rent(256);

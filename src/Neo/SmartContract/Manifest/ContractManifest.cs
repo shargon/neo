@@ -100,7 +100,7 @@ namespace Neo.SmartContract.Manifest
                 Abi.ToStackItem(),
                 new Array(Permissions.Select(p => p.ToStackItem())),
                 Trusts.IsWildcard ? StackItem.Null : new Array(Trusts.Select(p => p.ToArray()?? StackItem.Null)),
-                Extra is null ? "null" : Extra.ToByteArray(false)
+                Extra is null ? "null" : Extra.ToReadOnlyMemory(false)
             };
         }
 

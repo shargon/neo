@@ -46,12 +46,24 @@ namespace Neo.Json.Benchmarks
         public byte[] EncodeArray2048() => _array.ToByteArray(false);
 
         [Benchmark]
+        public ReadOnlyMemory<byte> EncodeArray2048AsMemory() => _array.ToReadOnlyMemory(false);
+
+        [Benchmark]
         public byte[] EncodeObject256() => _object.ToByteArray(false);
+
+        [Benchmark]
+        public ReadOnlyMemory<byte> EncodeObject256AsMemory() => _object.ToReadOnlyMemory(false);
 
         [Benchmark]
         public byte[] EncodeLargeString() => _largeString.ToByteArray(false);
 
         [Benchmark]
+        public ReadOnlyMemory<byte> EncodeLargeStringAsMemory() => _largeString.ToReadOnlyMemory(false);
+
+        [Benchmark]
         public byte[] EncodeSmallString() => _smallString.ToByteArray(false);
+
+        [Benchmark]
+        public ReadOnlyMemory<byte> EncodeSmallStringAsMemory() => _smallString.ToReadOnlyMemory(false);
     }
 }
